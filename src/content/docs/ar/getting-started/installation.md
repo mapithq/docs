@@ -11,14 +11,14 @@ description: "إضافة Mapit إلى مشروع Laravel."
 ## التثبيت
 
 ```bash
-composer require --dev mapithq/laravel
+composer require --dev mapithq/mapit-laravel
 ```
 
 لتجربة تعديلات لم تُصدر بعد، من نسخة محلية:
 
 ```bash
 composer config repositories.mapit path ../mapit
-composer require --dev mapithq/laravel:@dev
+composer require --dev mapithq/mapit-laravel:@dev
 ```
 
 يُكتشف الـ service provider تلقائياً، ولا يوجد ما تنشره أو تضبطه.
