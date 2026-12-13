@@ -5,6 +5,7 @@ import starlight from '@astrojs/starlight';
 const group = (label, ar, dir, pages) => ({ label, translations: { ar }, items: pages.map((page) => ({ slug: `${dir}/${page}` })) });
 
 export default defineConfig({
+	site: 'https://docs.mapithq.com',
 	integrations: [
 		starlight({
 			title: 'Mapit',
