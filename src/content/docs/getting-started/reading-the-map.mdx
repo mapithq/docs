@@ -4,6 +4,7 @@ description: "Tree, graph, trace, labels and detail panel."
 ---
 
 import map from '../../../assets/map-annotated.png';
+import livewire from '../../../assets/map-livewire.png';
 import trace from '../../../assets/trace.png';
 import { Image } from 'astro:assets';
 
@@ -83,7 +84,8 @@ The arrow goes from the first item to the second.
 | `requests_external` | *calls external service* | action, service, listener or job → external API | An outgoing request |
 | `registers` | *registers* | Filament panel or resource → resource or page | Filament adds it to the panel or resource |
 | `manages` | *manages* | Filament resource → model | The resource edits this model |
-| `triggers` | *triggers* | element → action | A Filament action runs that method |
+| `triggers` | *triggers* | element → action | A Filament action, `wire:click` or `wire:submit` runs that method |
+| `embeds` | *embeds* | page → page | The page brings in a Livewire component |
 
 `protected_by` lines are drawn only when you select a middleware.
 Otherwise the middleware is a tag under the node, such as `[auth]`.
@@ -96,6 +98,15 @@ Otherwise the middleware is a tag under the node, such as `[auth]`.
 | <span style="display:inline-block;width:2.5em;border-top:3px dashed #b45309;vertical-align:middle"></span> Dashed orange line | `inferred`: a guess, such as a route matched by convention. Check the evidence |
 
 In lists, a guessed link says `inferred`, and a guessed node has a dashed underline.
+
+### Livewire and script buttons
+
+<Image src={livewire} alt="A Livewire button selected on a demo app: triggers, embeds and contains lines, the Livewire badge and the Script buttons box" />
+
+- **`‹Livewire›` badge.** The view belongs to a Livewire component.
+- **`embeds` line.** A page brings that component in. In the graph schema it is an `includes` edge; the viewer writes `embeds`.
+- **`triggers` line.** `wire:click` or `wire:submit` runs a method of the component. It is solid when one component renders the view, and dashed when Mapit had to guess.
+- **Script buttons.** Buttons that only JavaScript handles lead to no route, so they are hidden. Tick **Script buttons** to see them. The box appears only if your app has some, with their number. **What depends on this?** lists them even when the box is off.
 
 ## A first walk
 

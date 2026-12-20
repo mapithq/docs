@@ -4,6 +4,7 @@ description: "الشجرة والرسم والتتبّع والتسميات ول
 ---
 
 import map from '../../../../assets/map-annotated.png';
+import livewire from '../../../../assets/map-livewire.png';
 import trace from '../../../../assets/trace.png';
 import { Image } from 'astro:assets';
 
@@ -83,7 +84,8 @@ import { Image } from 'astro:assets';
 | `requests_external` | *calls external service* | action، service، listener أو job ← خدمة خارجية | طلب إلى خدمة خارجية |
 | `registers` | *registers* | Filament panel أو resource ← resource أو صفحة | Filament يضيفه إلى الـ panel أو الـ resource |
 | `manages` | *manages* | Filament resource ← model | الـ resource يدير هذا الـ model |
-| `triggers` | *triggers* | عنصر ← action | إجراء Filament يشغّل هذه الدالة |
+| `triggers` | *triggers* | عنصر ← action | إجراء Filament أو `wire:click` أو `wire:submit` يشغّل هذه الدالة |
+| `embeds` | *embeds* | صفحة ← صفحة | الصفحة تُدخل مكوّن Livewire |
 
 خطوط `protected_by` تُرسم فقط عندما تحدد middleware.
 وإلا يظهر الـ middleware وسماً تحت العقدة، مثل `[auth]`.
@@ -96,6 +98,15 @@ import { Image } from 'astro:assets';
 | <span style="display:inline-block;width:2.5em;border-top:3px dashed #b45309;vertical-align:middle"></span> خط برتقالي متقطع | `inferred`: تخمين، مثل route طابقه الاصطلاح (convention). راجع الدليل |
 
 في القوائم يُكتب بجانب الرابط المخمَّن `inferred`، والعقدة المخمَّنة تحتها خط متقطع.
+
+### Livewire وأزرار السكربت
+
+<Image src={livewire} alt="زر Livewire محدد في تطبيق تجريبي: خطوط triggers و embeds و contains وشارة Livewire ومربع Script buttons" />
+
+- **شارة `‹Livewire›`.** هذا الـ view يخص مكوّن Livewire.
+- **خط `embeds`.** صفحة تُدخل هذا المكوّن. في مخطط الرسم هو حافة `includes`، والعارض يكتبها `embeds`.
+- **خط `triggers`.** `wire:click` أو `wire:submit` يشغّل دالة في المكوّن. يكون متصلاً عندما يعرض الـ view مكوّن واحد، ومتقطعاً عندما يضطر Mapit للتخمين.
+- **Script buttons.** الأزرار التي يعالجها JavaScript فقط لا تصل إلى route، لذلك تكون مخفية. فعّل **Script buttons** لتراها. المربع يظهر فقط إذا كان في تطبيقك أزرار كهذه، ومعه عددها. و**What depends on this?** يسردها حتى والمربع غير مفعّل.
 
 ## جولة أولى
 
