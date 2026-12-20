@@ -3,15 +3,99 @@ title: "قراءة الخريطة"
 description: "الشجرة والرسم والتتبّع والتسميات ولوحة التفاصيل."
 ---
 
-import viewer from '../../../../assets/viewer.png';
+import map from '../../../../assets/map-annotated.png';
 import trace from '../../../../assets/trace.png';
 import { Image } from 'astro:assets';
-
-<Image src={viewer} alt="العارض وصفحة مفتوحة في الشجرة" />
 
 [افتح الـ Live Demo](/demo/index.html?dir=rtl) وتابع معه. لتطبيقك أنت شغّل
 `php artisan mapit:scan --open`، أو افتح `storage/mapit/index.html` بعد المسح
 ([أول مسح](/ar/getting-started/first-scan/)). الملف يعمل بلا إنترنت ولا يحتاج سيرفراً.
+
+## اقرأ الخريطة في دقيقة
+
+<Image src={map} alt="العارض على متجر تجريبي وعليه خمسة أرقام: الشجرة، العقدة المحددة، خط مع تسميته، فلاتر الأنواع، ولوحة التفاصيل" />
+
+الصورة لمتجر تجريبي صغير، والزر **Confirm order** محدد.
+
+1. **الشجرة.** صفحاتك. افتح صفحة لترى إلى أين تصل.
+2. **العقدة المحددة.** عليها حلقة سميكة، والرسم يعرض ما حولها.
+3. **الخط.** اقرأه باتجاه السهم: *Confirm order* `submits_to` *POST /shop/orders*.
+4. **الأنواع.** لكل نوع لون وعدد. اضغط على النوع لتخفيه.
+5. **لوحة التفاصيل.** النوع و`file:line` والكود الذي يثبت كل رابط.
+
+ابدأ من الزر: **Confirm order** يرسل إلى `POST /shop/orders`،
+وتعالجه `OrderController@store`. اضغط **Trace** لتكمل التتبّع.
+
+### الألوان
+
+كل عقدة دائرة، ولونها يدل على نوعها. ترى فقط الأنواع الموجودة في تطبيقك.
+إذا تشابه لونان فحدّد العقدة: السطر الأول في لوحة التفاصيل يذكر نوعها.
+
+| اللون | النوع | ما هو |
+|---|---|---|
+| <span style="display:inline-block;width:0.8em;height:0.8em;border-radius:50%;background:#0ea5e9"></span> | `page` | شاشة أو layout أو مكوّن |
+| <span style="display:inline-block;width:0.8em;height:0.8em;border-radius:50%;background:#06b6d4"></span> | `ui_element` | زر أو رابط أو نموذج |
+| <span style="display:inline-block;width:0.8em;height:0.8em;border-radius:50%;background:#8b5cf6"></span> | `route` | الـ method مع الـ URI |
+| <span style="display:inline-block;width:0.8em;height:0.8em;border-radius:50%;background:#2563eb"></span> | `controller_action` | الدالة التي تعمل |
+| <span style="display:inline-block;width:0.8em;height:0.8em;border-radius:50%;background:#d946ef"></span> | `form_request` | قواعد التحقق |
+| <span style="display:inline-block;width:0.8em;height:0.8em;border-radius:50%;background:#14b8a6"></span> | `service` | صنف service |
+| <span style="display:inline-block;width:0.8em;height:0.8em;border-radius:50%;background:#16a34a"></span> | `model` | Eloquent model |
+| <span style="display:inline-block;width:0.8em;height:0.8em;border-radius:50%;background:#a16207"></span> | `table` | جدول في قاعدة البيانات |
+| <span style="display:inline-block;width:0.8em;height:0.8em;border-radius:50%;background:#f59e0b"></span> | `event` | event |
+| <span style="display:inline-block;width:0.8em;height:0.8em;border-radius:50%;background:#ea580c"></span> | `listener` | listener |
+| <span style="display:inline-block;width:0.8em;height:0.8em;border-radius:50%;background:#dc2626"></span> | `job` | job |
+| <span style="display:inline-block;width:0.8em;height:0.8em;border-radius:50%;background:#db2777"></span> | `notification` | notification |
+| <span style="display:inline-block;width:0.8em;height:0.8em;border-radius:50%;background:#be185d"></span> | `mailable` | mailable |
+| <span style="display:inline-block;width:0.8em;height:0.8em;border-radius:50%;background:#475569"></span> | `command` | أمر Artisan |
+| <span style="display:inline-block;width:0.8em;height:0.8em;border-radius:50%;background:#0f766e"></span> | `scheduler` | جدولة المهام |
+| <span style="display:inline-block;width:0.8em;height:0.8em;border-radius:50%;background:#e11d48"></span> | `policy` | policy |
+| <span style="display:inline-block;width:0.8em;height:0.8em;border-radius:50%;background:#64748b"></span> | `middleware` | middleware |
+| <span style="display:inline-block;width:0.8em;height:0.8em;border-radius:50%;background:#7c3aed"></span> | `external_api` | خدمة خارجية يستدعيها كودك |
+| <span style="display:inline-block;width:0.8em;height:0.8em;border-radius:50%;background:#334155"></span> | `panel` | Filament panel |
+| <span style="display:inline-block;width:0.8em;height:0.8em;border-radius:50%;background:#65a30d"></span> | `resource` | Filament resource |
+
+### تسميات الخطوط
+
+الرسم يكتب الاسم التقني، أما **Links out** و**Links in** و**Trace** فتكتبه بالكلمات.
+السهم يتجه من الطرف الأول إلى الثاني.
+
+| على الرسم | بالكلمات | من ← إلى | المعنى |
+|---|---|---|---|
+| `contains` | *contains* | صفحة ← عنصر | الصفحة فيها هذا الزر أو الرابط أو النموذج |
+| `includes` | *includes* | صفحة ← صفحة | الصفحة تُدخل partial أو layout أو مكوّناً |
+| `navigates_to` | *links to* | عنصر، action أو route ← route | ينتقل إلى الـ route: رابط أو إعادة توجيه |
+| `submits_to` | *submits to* | عنصر ← route | يرسل النموذج إلى الـ route |
+| `handled_by` | *handled by* | route ← action | هذه الدالة ترد على الـ route |
+| `renders` | *renders* | action أو route ← صفحة | يعرض هذا الـ view |
+| `protected_by` | *protected by* | route أو عنصر ← middleware | الـ middleware يحميه |
+| `validated_by` | *validated by* | action ← form request | المدخلات تُفحص بهذه القواعد |
+| `authorized_by` | *checked by* | action، route أو عنصر ← policy | الـ policy تقرر من يحق له |
+| `calls` | *calls* | action، service، listener أو job ← service | يستدعي الـ service |
+| `reads` | *reads* | action، service، listener أو job ← model أو جدول | يقرأ البيانات |
+| `writes` | *writes* | action، service، listener أو job ← model أو جدول | يغيّر البيانات |
+| `relates_to` | *related to* | model ← model | علاقة Eloquent |
+| `maps_to_table` | *stored in* | model ← جدول | سجلات الـ model محفوظة في هذا الجدول |
+| `references` | *refers to* | جدول ← جدول | مفتاح أجنبي (foreign key) |
+| `dispatches` | *dispatches* | action، service، listener، job أو model ← event، job، notification أو mailable | يطلقه أو يرسله |
+| `listens` | *listens to* | listener ← event | الـ listener يعمل عند إطلاق الـ event |
+| `schedules` | *schedules* | scheduler ← job أو command | يشغّله في مواعيد محددة |
+| `governs` | *policy for* | policy ← model | الـ policy تخص هذا الـ model |
+| `requests_external` | *calls external service* | action، service، listener أو job ← خدمة خارجية | طلب إلى خدمة خارجية |
+| `registers` | *registers* | Filament panel أو resource ← resource أو صفحة | Filament يضيفه إلى الـ panel أو الـ resource |
+| `manages` | *manages* | Filament resource ← model | الـ resource يدير هذا الـ model |
+| `triggers` | *triggers* | عنصر ← action | إجراء Filament يشغّل هذه الدالة |
+
+خطوط `protected_by` تُرسم فقط عندما تحدد middleware.
+وإلا يظهر الـ middleware وسماً تحت العقدة، مثل `[auth]`.
+
+### المتصل والمتقطع
+
+| ما تراه | معناه |
+|---|---|
+| <span style="display:inline-block;width:2.5em;border-top:3px solid #b8c0cc;vertical-align:middle"></span> خط رمادي متصل | `certain`: الكود يصرّح بهذا الرابط |
+| <span style="display:inline-block;width:2.5em;border-top:3px dashed #b45309;vertical-align:middle"></span> خط برتقالي متقطع | `inferred`: تخمين، مثل route طابقه الاصطلاح (convention). راجع الدليل |
+
+في القوائم يُكتب بجانب الرابط المخمَّن `inferred`، والعقدة المخمَّنة تحتها خط متقطع.
 
 ## جولة أولى
 
