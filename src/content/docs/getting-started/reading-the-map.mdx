@@ -3,15 +3,101 @@ title: "Reading the map"
 description: "Tree, graph, trace, labels and detail panel."
 ---
 
-import viewer from '../../../assets/viewer.png';
+import map from '../../../assets/map-annotated.png';
 import trace from '../../../assets/trace.png';
 import { Image } from 'astro:assets';
-
-<Image src={viewer} alt="The viewer with a page expanded in the tree" />
 
 [Open the live demo](/demo/index.html) to follow along. For your own app, run
 `php artisan mapit:scan --open`, or open `storage/mapit/index.html` after a scan
 ([first scan](/getting-started/first-scan/)). The file works offline and needs no server.
+
+The live demo is an older build of the viewer: some labels differ from this page, for example it shows `handled_by` where this page says *handled by*.
+
+## Read the map in one minute
+
+<Image src={map} alt="The viewer on a demo shop with five numbered parts: tree, selected node, a line with its label, type filters and detail panel" />
+
+The picture is a small demo shop. The button **Confirm order** is selected.
+
+1. **Tree.** Your pages. Open one to see what it leads to.
+2. **Selected node.** The thick ring. The graph shows what is around it.
+3. **Line.** Read it along the arrow: *Confirm order* `submits_to` *POST /shop/orders*.
+4. **Types.** One colour each, with a count. Click one to hide it.
+5. **Detail panel.** The type, the `file:line` and the code that proves each link.
+
+Read the graph from the button: **Confirm order** submits to `POST /shop/orders`,
+which is handled by `OrderController@store`. Press **Trace** to follow it further.
+
+### Colours
+
+Every node is a circle. The colour is its type. You only see the types your app has.
+If two colours look alike, select the node: the first line of the detail panel names its type.
+
+| Colour | Type | What it is |
+|---|---|---|
+| <span style="display:inline-block;width:0.8em;height:0.8em;border-radius:50%;background:#0ea5e9"></span> | `page` | A screen, layout or component |
+| <span style="display:inline-block;width:0.8em;height:0.8em;border-radius:50%;background:#06b6d4"></span> | `ui_element` | A button, link or form |
+| <span style="display:inline-block;width:0.8em;height:0.8em;border-radius:50%;background:#8b5cf6"></span> | `route` | A method and URI |
+| <span style="display:inline-block;width:0.8em;height:0.8em;border-radius:50%;background:#2563eb"></span> | `controller_action` | The method that runs |
+| <span style="display:inline-block;width:0.8em;height:0.8em;border-radius:50%;background:#d946ef"></span> | `form_request` | Validation rules |
+| <span style="display:inline-block;width:0.8em;height:0.8em;border-radius:50%;background:#14b8a6"></span> | `service` | A service class |
+| <span style="display:inline-block;width:0.8em;height:0.8em;border-radius:50%;background:#16a34a"></span> | `model` | An Eloquent model |
+| <span style="display:inline-block;width:0.8em;height:0.8em;border-radius:50%;background:#a16207"></span> | `table` | A database table |
+| <span style="display:inline-block;width:0.8em;height:0.8em;border-radius:50%;background:#f59e0b"></span> | `event` | An event |
+| <span style="display:inline-block;width:0.8em;height:0.8em;border-radius:50%;background:#ea580c"></span> | `listener` | A listener |
+| <span style="display:inline-block;width:0.8em;height:0.8em;border-radius:50%;background:#dc2626"></span> | `job` | A job |
+| <span style="display:inline-block;width:0.8em;height:0.8em;border-radius:50%;background:#db2777"></span> | `notification` | A notification |
+| <span style="display:inline-block;width:0.8em;height:0.8em;border-radius:50%;background:#be185d"></span> | `mailable` | A mailable |
+| <span style="display:inline-block;width:0.8em;height:0.8em;border-radius:50%;background:#475569"></span> | `command` | An Artisan command |
+| <span style="display:inline-block;width:0.8em;height:0.8em;border-radius:50%;background:#0f766e"></span> | `scheduler` | The task scheduler |
+| <span style="display:inline-block;width:0.8em;height:0.8em;border-radius:50%;background:#e11d48"></span> | `policy` | A policy |
+| <span style="display:inline-block;width:0.8em;height:0.8em;border-radius:50%;background:#64748b"></span> | `middleware` | A middleware |
+| <span style="display:inline-block;width:0.8em;height:0.8em;border-radius:50%;background:#7c3aed"></span> | `external_api` | An outside service your code calls |
+| <span style="display:inline-block;width:0.8em;height:0.8em;border-radius:50%;background:#334155"></span> | `panel` | A Filament panel |
+| <span style="display:inline-block;width:0.8em;height:0.8em;border-radius:50%;background:#65a30d"></span> | `resource` | A Filament resource |
+
+### Line labels
+
+The graph writes the technical name. **Links out**, **Links in** and **Trace** write it in words.
+The arrow goes from the first item to the second.
+
+| On the graph | In words | From → to | Meaning |
+|---|---|---|---|
+| `contains` | *contains* | page → element | The page has this button, link or form |
+| `includes` | *includes* | page → page | The page pulls in a partial, layout or component |
+| `navigates_to` | *links to* | element, action or route → route | Goes to that route: a link, or a redirect |
+| `submits_to` | *submits to* | element → route | Sends the form to that route |
+| `handled_by` | *handled by* | route → action | That method answers the route |
+| `renders` | *renders* | action or route → page | Shows that view |
+| `protected_by` | *protected by* | route or element → middleware | The middleware guards it |
+| `validated_by` | *validated by* | action → form request | Input is checked by these rules |
+| `authorized_by` | *checked by* | action, route or element → policy | A policy decides who may |
+| `calls` | *calls* | action, service, listener or job → service | Calls the service |
+| `reads` | *reads* | action, service, listener or job → model or table | Reads data |
+| `writes` | *writes* | action, service, listener or job → model or table | Changes data |
+| `relates_to` | *related to* | model → model | An Eloquent relation |
+| `maps_to_table` | *stored in* | model → table | The model’s rows live in this table |
+| `references` | *refers to* | table → table | A foreign key |
+| `dispatches` | *dispatches* | action, service, listener, job or model → event, job, notification or mailable | Fires or sends it |
+| `listens` | *listens to* | listener → event | The listener runs when the event fires |
+| `schedules` | *schedules* | scheduler → job or command | Runs it on a timer |
+| `governs` | *policy for* | policy → model | The policy covers this model |
+| `requests_external` | *calls external service* | action, service, listener or job → external API | An outgoing request |
+| `registers` | *registers* | Filament panel or resource → resource or page | Filament adds it to the panel or resource |
+| `manages` | *manages* | Filament resource → model | The resource edits this model |
+| `triggers` | *triggers* | element → action | A Filament action runs that method |
+
+`protected_by` lines are drawn only when you select a middleware.
+Otherwise the middleware is a tag under the node, such as `[auth]`.
+
+### Solid and dashed
+
+| You see | It means |
+|---|---|
+| <span style="display:inline-block;width:2.5em;border-top:3px solid #b8c0cc;vertical-align:middle"></span> Solid grey line | `certain`: the code states this link |
+| <span style="display:inline-block;width:2.5em;border-top:3px dashed #b45309;vertical-align:middle"></span> Dashed orange line | `inferred`: a guess, such as a route matched by convention. Check the evidence |
+
+In lists, a guessed link says `inferred`, and a guessed node has a dashed underline.
 
 ## A first walk
 
