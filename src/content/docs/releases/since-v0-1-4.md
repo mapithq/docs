@@ -22,6 +22,7 @@ The graph format has not changed: `schema_version` is still 1, and graphs from v
 | What | What you may see |
 |---|---|
 | Links to static files | No longer an unresolved reference and no longer a `mapit:doctor` line. |
+| A route that only an impossible path could read | No longer listed: an `else` arm used to read what the `if` arm had assigned. |
 | Relative links | Resolved from the page's route. A relative link on a page no route renders is now `inferred`; it was `certain`. |
 | A route name that a registered route and an unregistered route file both have | A link to `route('home')` resolves to the registered one, and `mapit:doctor` no longer reports a false `broken_link`. |
 

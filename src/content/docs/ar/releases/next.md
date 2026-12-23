@@ -11,7 +11,7 @@ description: "ما يأتي بعد v0.1.5. مخطط له، دون وعد."
 
 ## الـ views والـ scripts
 
-- **views تُعرض إلى نص ويجلبها script.** controller يعيد `view('orders.rows')->render()` إلى script، ومنه مصدر DataTables، يُربط بالصفحة التي تجلبه.
+- **views تُعرض إلى نص (string) ويجلبها script.** controller يعيد `view('orders.rows')->render()` إلى script، ومنه مصدر DataTables، يُربط بالصفحة التي تجلبه.
 - **views الحزم المنشورة.** تُقرأ الـ views تحت `resources/views/vendor` كصفحات لحزمتها.
 - **الـ view المفقود والـ trace الفارغ.** حين يغيب view يقول العارض أي إشارة تسمّيه ويقترح الـ view المقصود غالباً، بدل trace فارغ.
 
