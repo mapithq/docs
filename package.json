@@ -9,8 +9,9 @@
     "preview": "astro preview",
     "astro": "astro",
     "sync": "node scripts/sync-mapit.mjs",
-    "prebuild": "npm run check:contrast",
-    "check:contrast": "node scripts/contrast.mjs"
+    "prebuild": "npm run check:contrast && node scripts/check-translations.mjs --warn",
+    "check:contrast": "node scripts/contrast.mjs",
+    "check:translations": "node scripts/check-translations.mjs"
   },
   "dependencies": {
     "@astrojs/starlight": "0.43.2",
