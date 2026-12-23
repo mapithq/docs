@@ -1,15 +1,11 @@
 ---
 title: "What changes on your next scan"
-description: "How v0.1.5 will differ from v0.1.4 on an app you already scanned. Not released yet."
+description: "How v0.1.5 differs from v0.1.4 on an app you already scanned."
 ---
 
-:::caution[Not released yet]
-v0.1.5 is not released yet. The latest release is 0.1.4, and `composer require` installs 0.1.4. This page describes what is on the package's main branch for the next release; it can still change.
-:::
+Scan the same app with v0.1.4 and with v0.1.5 and the maps differ. This page lists where, so a changed number is not a surprise. The features themselves are on [What is new in v0.1.5](/releases/v0-1-5/).
 
-Scan the same app with v0.1.4 and, once it is released, with v0.1.5, and the maps will differ. This page lists where, so a changed number is not a surprise. The features themselves are on [What is new in v0.1.5](/releases/v0-1-5/).
-
-The graph format does not change: `schema_version` is still 1, and graphs from v0.1.4 still open.
+The graph format has not changed: `schema_version` is still 1, and graphs from v0.1.4 still open.
 
 ## More on the map
 
@@ -26,7 +22,7 @@ The graph format does not change: `schema_version` is still 1, and graphs from v
 | What | What you may see |
 |---|---|
 | Links to static files | No longer an unresolved reference and no longer a `mapit:doctor` line. |
-| A route that only an impossible path could read | Still in progress (mapit-laravel#104, not merged): no longer listed. An `else` arm used to read what the `if` arm had assigned. |
+| A route that only an impossible path could read | No longer listed. An `else` arm used to read what the `if` arm had assigned. Route counts can go down for an app with this shape. |
 | Relative links | Resolved from the page's route. A relative link on a page no route renders is now `inferred`; it was `certain`. |
 | A route name that a registered route and an unregistered route file both have | A link to `route('home')` resolves to the registered one, and `mapit:doctor` no longer reports a false `broken_link`. |
 
@@ -42,7 +38,7 @@ If you keep ids, for example in notes or scripts, check them once after upgradin
 ## What `mapit:doctor` reports
 
 - New medium problem `route_file_not_loaded_at_runtime`.
-- Still in progress: a new low problem `route_conditions_conflict`. It is not in the package yet; this is the approved plan.
+- New low problem `route_conditions_conflict`: a route read under a condition and under its negation may never be registered. It is worded as a possibility and never changes the exit code.
 - A dead route name in a plain `<a>` in Vue, React or Svelte is now a high `broken_link`. So is an unguarded wrapper whose route name does not exist. Either can make `mapit:doctor` exit 1 on an app that passed before. Medium and low problems never change the exit code.
 - Messages name the domain of a route and of a missing route.
 
@@ -53,8 +49,6 @@ If you keep ids, for example in notes or scripts, check them once after upgradin
 - PHP 8.3 or later and Laravel 11, 12 or 13, as before.
 
 ## Upgrading
-
-When v0.1.5 is released, upgrade like this. Until then `composer update` installs 0.1.4.
 
 ```bash
 composer update mapithq/mapit-laravel
