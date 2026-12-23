@@ -30,4 +30,10 @@ for (const [name, slug] of Object.entries(pages)) {
   bad += 1;
   console.log(`${translated ? 'STALE ' : 'MISSING'} ${name}: ${translated ? `translated from ${source}, the English text is now ${hash(english)}` : 'no translation'}. Update scripts/translations/ar/${name}.md, then its first line to <!-- source: ${hash(english)} -->`);
 }
+// CLI page: every command and option description in the Arabic page must contain Arabic text.
+const cli = await readFile(path.join(root, 'src', 'content', 'docs', 'ar', 'reference', 'cli.md'), 'utf8');
+for (const line of cli.split('\n')) {
+  const m = line.match(/^\| `--[^`]+` \| (.+) \|$/);
+  if (m && !/[\u0600-\u06FF]/.test(m[1])) { bad += 1; console.log(`ENGLISH cli option description: ${m[1]} (add it to scripts/i18n/ar.json, options)`); }
+}
 if (bad && !process.argv.includes('--warn')) process.exit(1);

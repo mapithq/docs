@@ -77,7 +77,10 @@ const accuracyOutline = (markdown) => {
 };
 
 const pages = (t, locale, translations) => {
-  const translate = (text) => t.options[text] ?? text;
+  const translate = (text) => {
+    if (locale !== 'en' && !(text in t.options)) problems.push(`cli: no ${locale} text for "${text}" (scripts/i18n/${locale}.json, options)`);
+    return t.options[text] ?? text;
+  };
   const imported = (name, markdown) => {
     const english = name === 'numbers' ? accuracyOutline(body(markdown)) : body(markdown);
     if (locale !== 'ar') return english;

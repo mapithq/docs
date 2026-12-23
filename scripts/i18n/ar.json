@@ -2,7 +2,13 @@
   "source": "مولَّدة من mapit: {files}. لا تعدّل هذه الصفحة.",
   "english": "النص الأصلي بالإنجليزية.",
   "stale": ":::caution[الترجمة أقدم من النص الإنجليزي]\nتغيّر النص الإنجليزي لهذه الصفحة بعد آخر ترجمة، فقد تختلف هذه الصفحة عنه. المرجع هو [النص الإنجليزي](/{page}/).\n:::",
-  "cli": { "title": "أوامر CLI", "description": "الأمر mapit:scan وخياراته.", "option": "الخيار", "effect": "الأثر", "value": "VALUE" },
+  "cli": {
+    "title": "أوامر CLI",
+    "description": "الأمر mapit:scan وخياراته.",
+    "option": "الخيار",
+    "effect": "الأثر",
+    "value": "VALUE"
+  },
   "types": {
     "title": "أنواع العقد والروابط",
     "description": "كل نوع عقدة وكل رابط يمكن أن يرسمه Mapit.",
@@ -30,9 +36,21 @@
     "tracingBody": "`meta.from_method` تبيّن من أين يبدأ الاستدعاء و`meta.method` ما يستدعيه. بعد الوصول عبر دالة، اتبع فقط الروابط التي تبدأ منها، والروابط التي بلا `from_method`.",
     "typesLink": "القائمة الكاملة في [أنواع العقد والروابط](/ar/reference/node-and-edge-types/)."
   },
-  "accuracy": { "title": "الدقة", "description": "قياس مقابل مرجع مكتوب يدوياً.", "intro": ":::caution[اقرأ هذا مع الأرقام]\nمصدرها تطبيق الاختبار `shop`: صغير ومكتوب ليختبر الأنماط المدعومة. توقّع استدعاءً أقل (recall) على مشروعك، و[المشاكل المعروفة](/ar/accuracy/known-issues/) تبيّن أين.\n:::" },
-  "issues": { "title": "المشاكل المعروفة", "description": "فجوات ظهرت على تطبيقات حقيقية.", "intro": "كل بند يعني رابطاً مفقوداً أو أقل دقة." },
-  "changelog": { "title": "سجل التغييرات", "description": "أبرز التغييرات في Mapit.", "intro": "" },
+  "accuracy": {
+    "title": "الدقة",
+    "description": "قياس مقابل مرجع مكتوب يدوياً.",
+    "intro": ":::caution[اقرأ هذا مع الأرقام]\nمصدرها تطبيق الاختبار `shop`: صغير ومكتوب ليختبر الأنماط المدعومة. توقّع استدعاءً أقل (recall) على مشروعك، و[المشاكل المعروفة](/ar/accuracy/known-issues/) تبيّن أين.\n:::"
+  },
+  "issues": {
+    "title": "المشاكل المعروفة",
+    "description": "فجوات ظهرت على تطبيقات حقيقية.",
+    "intro": "كل بند يعني رابطاً مفقوداً أو أقل دقة."
+  },
+  "changelog": {
+    "title": "سجل التغييرات",
+    "description": "أبرز التغييرات في Mapit.",
+    "intro": ""
+  },
   "options": {
     "Print the stats as JSON instead of tables": "يطبع الإحصاءات بصيغة JSON بدل الجداول",
     "Where to write the graph (default: storage/mapit/graph.json); index.html goes next to it": "مكان كتابة الرسم (الافتراضي `storage/mapit/graph.json`)، ويُكتب `index.html` بجانبه",
@@ -43,6 +61,9 @@
     "Lowest severity to list: high, medium or low (the exit code always counts high ones)": "أدنى درجة خطورة تُعرض: high أو medium أو low (رمز الخروج يحتسب دائماً مشاكل high)",
     "List the pages, buttons and routes that depend on a class, table, route or file": "يسرد الصفحات والأزرار والمسارات التي تعتمد على class أو جدول أو مسار أو ملف",
     "Print the result as JSON": "يطبع النتيجة بصيغة JSON",
-    "Follow only links that are explicit in the code": "يتتبع الروابط الصريحة في الكود فقط"
+    "Follow only links that are explicit in the code": "يتتبع الروابط الصريحة في الكود فقط",
+    "Also read the routes the app loads for this host (repeat for up to 5)": "يقرأ أيضاً الـ routes التي يحمّلها التطبيق لهذا الـ host (كرّر الخيار حتى 5 مرات)",
+    "Scheme used with --host: http (default) or https": "الـ scheme المستعمل مع `--host`: ‏http (الافتراضي) أو https",
+    "Do not add the routes of route files the router did not register (read from the code, inferred)": "لا يضيف routes ملفات الـ routes التي لم يسجّلها الـ router (تُقرأ من الكود وتُعدّ inferred)"
   }
 }

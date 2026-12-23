@@ -17,9 +17,9 @@ php artisan mapit:scan [--json] [--output=VALUE] [--open] [--host=VALUE] [--sche
 | `--json` | يطبع الإحصاءات بصيغة JSON بدل الجداول |
 | `--output=VALUE` | مكان كتابة الرسم (الافتراضي `storage/mapit/graph.json`)، ويُكتب `index.html` بجانبه |
 | `--open` | يفتح العارض في المتصفح بعد انتهاء الفحص |
-| `--host=VALUE` | Also read the routes the app loads for this host (repeat for up to 5) |
-| `--scheme=VALUE` | Scheme used with --host: http (default) or https |
-| `--no-static-fallback` | Do not add the routes of route files the router did not register (read from the code, inferred) |
+| `--host=VALUE` | يقرأ أيضاً الـ routes التي يحمّلها التطبيق لهذا الـ host (كرّر الخيار حتى 5 مرات) |
+| `--scheme=VALUE` | الـ scheme المستعمل مع `--host`: ‏http (الافتراضي) أو https |
+| `--no-static-fallback` | لا يضيف routes ملفات الـ routes التي لم يسجّلها الـ router (تُقرأ من الكود وتُعدّ inferred) |
 
 ## mapit:doctor
 
