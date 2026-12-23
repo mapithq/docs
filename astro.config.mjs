@@ -54,6 +54,7 @@ export default defineConfig({
 				group('How it works', 'كيف يعمل', 'how-it-works', ['evidence', 'runtime-and-static', 'privacy', 'what-mapit-reads']),
 				group('Reference', 'المرجع', 'reference', ['cli', 'graph-schema', 'node-and-edge-types', 'json-output', 'coverage']),
 				group('Accuracy & limitations', 'الدقة والحدود', 'accuracy', ['numbers', 'known-issues']),
+				group('Releases', 'الإصدارات', 'releases', ['v0-1-5', 'since-v0-1-4', 'next']),
 				group('Project', 'المشروع', 'project', ['changelog', 'roadmap', 'contributing', 'faq']),
 			],
 		}),

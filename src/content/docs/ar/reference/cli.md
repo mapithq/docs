@@ -9,7 +9,7 @@ editUrl: false
 يحلل تطبيق Laravel تحليلاً ثابتاً ويبني خريطته الحيّة
 
 ```bash
-php artisan mapit:scan [--json] [--output=VALUE] [--open]
+php artisan mapit:scan [--json] [--output=VALUE] [--open] [--host=VALUE] [--scheme=VALUE] [--no-static-fallback]
 ```
 
 | الخيار | الأثر |
@@ -17,6 +17,9 @@ php artisan mapit:scan [--json] [--output=VALUE] [--open]
 | `--json` | يطبع الإحصاءات بصيغة JSON بدل الجداول |
 | `--output=VALUE` | مكان كتابة الرسم (الافتراضي `storage/mapit/graph.json`)، ويُكتب `index.html` بجانبه |
 | `--open` | يفتح العارض في المتصفح بعد انتهاء الفحص |
+| `--host=VALUE` | يقرأ أيضاً الـ routes التي يحمّلها التطبيق لهذا الـ host (كرّر الخيار حتى 5 مرات) |
+| `--scheme=VALUE` | الـ scheme المستعمل مع `--host`: ‏http (الافتراضي) أو https |
+| `--no-static-fallback` | لا يضيف routes ملفات الـ routes التي لم يسجّلها الـ router (تُقرأ من الكود وتُعدّ inferred) |
 
 ## mapit:doctor
 

@@ -18,7 +18,23 @@ MAPIT_UPDATE_ACCURACY=1 vendor/bin/pest tests/EndToEnd
 Precision is the share of emitted items that are expected; recall is the share of
 expected items that were emitted; `—` means there was nothing to divide by.
 
-## Edges
+## Summary
+
+Precision and recall of the Total rows below, per fixture.
+
+| Fixture | Edges precision | Edges recall | Nodes precision | Nodes recall |
+| --- | --- | --- | --- | --- |
+| Core app — `shop` | 100.0% | 100.0% | 100.0% | 100.0% |
+| Inertia + Vue — `inertia-vue` | 100.0% | 100.0% | 100.0% | 100.0% |
+| Inertia + React — `inertia-react` | 100.0% | 100.0% | 100.0% | 100.0% |
+| Inertia + Svelte — `inertia-svelte` | 100.0% | 100.0% | 100.0% | 100.0% |
+| Inertia links — `inertia-links` | 100.0% | 100.0% | — | — |
+| Several domains — `multi-domain` | 100.0% | 100.0% | 100.0% | 100.0% |
+| Legacy Blade and Livewire — `ui-legacy` | 100.0% | 100.0% | 100.0% | 100.0% |
+
+## Core app — `shop`
+
+### Edges
 
 | Type | Expected | Emitted | Correct | Wrong | Missed | Inferred | Precision | Recall |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|
@@ -44,7 +60,7 @@ expected items that were emitted; `—` means there was nothing to divide by.
 | `writes` | 1 | 1 | 1 | 0 | 0 | 0 | 100.0% | 100.0% |
 | **Total** | 65 | 65 | 65 | 0 | 0 | 0 | 100.0% | 100.0% |
 
-## Nodes
+### Nodes
 
 | Type | Expected | Emitted | Correct | Wrong | Missed | Inferred | Precision | Recall |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|
@@ -68,11 +84,11 @@ expected items that were emitted; `—` means there was nothing to divide by.
 | `ui_element` | 5 | 5 | 5 | 0 | 0 | 0 | 100.0% | 100.0% |
 | **Total** | 48 | 48 | 48 | 0 | 0 | 0 | 100.0% | 100.0% |
 
-## Wrong edges
+### Wrong edges
 
 None.
 
-# Accuracy on the `inertia-vue` fixture
+## Inertia + Vue — `inertia-vue`
 
 The same scan, for the Vue 3 and Vue 2 client of Inertia, compared with
 EXPECTED.md. Only the Inertia layer is scored here: the
@@ -81,7 +97,7 @@ EXPECTED.md. Only the Inertia layer is scored here: the
 (`meta.scan = php`); on the
 Node parser see ADR 0026.
 
-## Edges
+### Edges
 
 | Type | Expected | Emitted | Correct | Wrong | Missed | Inferred | Precision | Recall |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|
@@ -92,7 +108,7 @@ Node parser see ADR 0026.
 | `submits_to` | 9 | 9 | 9 | 0 | 0 | 0 | 100.0% | 100.0% |
 | **Total** | 53 | 53 | 53 | 0 | 0 | 2 | 100.0% | 100.0% |
 
-## Nodes
+### Nodes
 
 | Type | Expected | Emitted | Correct | Wrong | Missed | Inferred | Precision | Recall |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|
@@ -100,11 +116,11 @@ Node parser see ADR 0026.
 | `ui_element` | 25 | 25 | 25 | 0 | 0 | 0 | 100.0% | 100.0% |
 | **Total** | 37 | 37 | 37 | 0 | 0 | 0 | 100.0% | 100.0% |
 
-## Wrong edges
+### Wrong edges
 
 None.
 
-# Accuracy on the `inertia-react` fixture
+## Inertia + React — `inertia-react`
 
 The same scan, for the React client of Inertia, compared with
 EXPECTED.md. Only the Inertia layer is scored here: the
@@ -113,7 +129,7 @@ EXPECTED.md. Only the Inertia layer is scored here: the
 (`meta.scan = php`); on the
 Node parser see ADR 0026.
 
-## Edges
+### Edges
 
 | Type | Expected | Emitted | Correct | Wrong | Missed | Inferred | Precision | Recall |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|
@@ -124,7 +140,7 @@ Node parser see ADR 0026.
 | `submits_to` | 8 | 8 | 8 | 0 | 0 | 1 | 100.0% | 100.0% |
 | **Total** | 47 | 47 | 47 | 0 | 0 | 4 | 100.0% | 100.0% |
 
-## Nodes
+### Nodes
 
 | Type | Expected | Emitted | Correct | Wrong | Missed | Inferred | Precision | Recall |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|
@@ -132,11 +148,11 @@ Node parser see ADR 0026.
 | `ui_element` | 21 | 21 | 21 | 0 | 0 | 0 | 100.0% | 100.0% |
 | **Total** | 30 | 30 | 30 | 0 | 0 | 0 | 100.0% | 100.0% |
 
-## Wrong edges
+### Wrong edges
 
 None.
 
-# Accuracy on the `inertia-svelte` fixture
+## Inertia + Svelte — `inertia-svelte`
 
 The same scan, for the Svelte 4 and 5 client of Inertia, compared with
 EXPECTED.md. Only the Inertia layer is scored here: the
@@ -145,7 +161,7 @@ EXPECTED.md. Only the Inertia layer is scored here: the
 (`meta.scan = php`); on the
 Node parser see ADR 0026.
 
-## Edges
+### Edges
 
 | Type | Expected | Emitted | Correct | Wrong | Missed | Inferred | Precision | Recall |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|
@@ -156,7 +172,7 @@ Node parser see ADR 0026.
 | `submits_to` | 8 | 8 | 8 | 0 | 0 | 1 | 100.0% | 100.0% |
 | **Total** | 49 | 49 | 49 | 0 | 0 | 4 | 100.0% | 100.0% |
 
-## Nodes
+### Nodes
 
 | Type | Expected | Emitted | Correct | Wrong | Missed | Inferred | Precision | Recall |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|
@@ -164,7 +180,92 @@ Node parser see ADR 0026.
 | `ui_element` | 22 | 22 | 22 | 0 | 0 | 0 | 100.0% | 100.0% |
 | **Total** | 31 | 31 | 31 | 0 | 0 | 0 | 100.0% | 100.0% |
 
-## Wrong edges
+### Wrong edges
+
+None.
+
+## Inertia links — `inertia-links`
+
+The links of Vue, React and Svelte pages that name a file, are relative or are plain anchors, compared with
+EXPECTED.md. Only the edges from elements to routes
+are scored.
+
+### Edges
+
+| Type | Expected | Emitted | Correct | Wrong | Missed | Inferred | Precision | Recall |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| `navigates_to` | 22 | 22 | 22 | 0 | 0 | 14 | 100.0% | 100.0% |
+| `submits_to` | 2 | 2 | 2 | 0 | 0 | 1 | 100.0% | 100.0% |
+| **Total** | 24 | 24 | 24 | 0 | 0 | 15 | 100.0% | 100.0% |
+
+### Nodes
+
+| Type | Expected | Emitted | Correct | Wrong | Missed | Inferred | Precision | Recall |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| **Total** | 0 | 0 | 0 | 0 | 0 | 0 | — | — |
+
+### Wrong edges
+
+None.
+
+## Several domains — `multi-domain`
+
+The same scan, for an app with routes on several domains and under a URL prefix, compared with
+EXPECTED.md (see
+ADR 0034). Only the route and link layer is scored: the
+`route`, `page` and `ui_element` nodes and the edges `renders`, `includes`, `contains` and `navigates_to`.
+A link is scored by the route it reaches, so a link to the wrong domain is a wrong edge.
+
+### Edges
+
+| Type | Expected | Emitted | Correct | Wrong | Missed | Inferred | Precision | Recall |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| `contains` | 12 | 12 | 12 | 0 | 0 | 0 | 100.0% | 100.0% |
+| `includes` | 2 | 2 | 2 | 0 | 0 | 0 | 100.0% | 100.0% |
+| `navigates_to` | 16 | 16 | 16 | 0 | 0 | 13 | 100.0% | 100.0% |
+| `renders` | 16 | 16 | 16 | 0 | 0 | 0 | 100.0% | 100.0% |
+| **Total** | 46 | 46 | 46 | 0 | 0 | 13 | 100.0% | 100.0% |
+
+### Nodes
+
+| Type | Expected | Emitted | Correct | Wrong | Missed | Inferred | Precision | Recall |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| `page` | 18 | 18 | 18 | 0 | 0 | 0 | 100.0% | 100.0% |
+| `route` | 18 | 18 | 18 | 0 | 0 | 2 | 100.0% | 100.0% |
+| `ui_element` | 12 | 12 | 12 | 0 | 0 | 0 | 100.0% | 100.0% |
+| **Total** | 48 | 48 | 48 | 0 | 0 | 2 | 100.0% | 100.0% |
+
+### Wrong edges
+
+None.
+
+## Legacy Blade and Livewire — `ui-legacy`
+
+The same scan, for an app with legacy `@component` views, embedded Livewire components, script buttons and
+translated button labels, compared with
+EXPECTED.md (see
+ADR 0039). Only the UI layer is scored: the `page` and
+`ui_element` nodes and the edges `includes`, `triggers` and `navigates_to`. The `submits_to` edges, labels, the `directive`
+and `via` of each `includes` edge, the confidence of each edge and the unresolved entries are checked in `tests/EndToEnd/UiLegacyAccuracyTest.php`.
+
+### Edges
+
+| Type | Expected | Emitted | Correct | Wrong | Missed | Inferred | Precision | Recall |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| `includes` | 11 | 11 | 11 | 0 | 0 | 2 | 100.0% | 100.0% |
+| `navigates_to` | 4 | 4 | 4 | 0 | 0 | 0 | 100.0% | 100.0% |
+| `triggers` | 4 | 4 | 4 | 0 | 0 | 0 | 100.0% | 100.0% |
+| **Total** | 19 | 19 | 19 | 0 | 0 | 2 | 100.0% | 100.0% |
+
+### Nodes
+
+| Type | Expected | Emitted | Correct | Wrong | Missed | Inferred | Precision | Recall |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| `page` | 13 | 13 | 13 | 0 | 0 | 0 | 100.0% | 100.0% |
+| `ui_element` | 38 | 38 | 38 | 0 | 0 | 0 | 100.0% | 100.0% |
+| **Total** | 51 | 51 | 51 | 0 | 0 | 0 | 100.0% | 100.0% |
+
+### Wrong edges
 
 None.
 
