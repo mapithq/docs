@@ -196,3 +196,11 @@ dialog[aria-label] {
 .sl-markdown-content td:nth-child(3) :not(pre) > code {
   overflow-wrap: anywhere;
 }
+
+/* The accuracy tables have nine numeric columns: tighter cells so they fit the column, and scroll from the reading edge when they do not. */
+.sl-markdown-content table:has(th:nth-child(7)) {
+  font-size: var(--sl-text-sm);
+}
+.sl-markdown-content table:has(th:nth-child(7)) :is(th, td) {
+  padding-inline: 0.5rem;
+}

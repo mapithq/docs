@@ -46,10 +46,40 @@ const translationHash = (english) => createHash('sha256').update(comparable(engl
 const translationFile = (locale, name) => path.join(root, 'scripts', 'translations', locale, `${name}.md`);
 const problems = [];
 
+// The accuracy file has one H1 per fixture and the same three H2s under each, which the "On this page" list
+// cannot tell apart. Make each fixture an H2 named after it, its tables H3s, and add a summary table that only
+// repeats the Total rows of the generated tables.
+const fixtureLabels = {
+  shop: 'Core app', 'inertia-vue': 'Inertia + Vue', 'inertia-react': 'Inertia + React', 'inertia-svelte': 'Inertia + Svelte',
+  'multi-domain': 'Several domains', 'ui-legacy': 'Legacy Blade and Livewire',
+};
+const accuracyOutline = (markdown) => {
+  const total = (section, heading) => {
+    const part = section.split(new RegExp(`^## ${heading}$`, 'm'))[1]?.split(/^## /m)[0] ?? '';
+    const row = part.split('\n').find((line) => line.startsWith('| **Total**'));
+    const cells = row?.split('|').map((c) => c.trim()).filter(Boolean) ?? [];
+    return cells.length >= 3 ? [cells.at(-2), cells.at(-1)] : ['—', '—'];
+  };
+  const [first, ...rest] = markdown.split(/^# Accuracy on the `([^`]+)` fixture$/m);
+  const at = first.search(/^## Edges$/m);
+  const sections = [{ id: 'shop', text: first.slice(at) }];
+  for (let i = 0; i < rest.length; i += 2) sections.push({ id: rest[i], text: rest[i + 1] });
+  const label = (id) => `${fixtureLabels[id] ?? id} — \`${id}\``;
+  const summary = [
+    '## Summary',
+    'Precision and recall of the Total rows below, per fixture.',
+    table(['Fixture', 'Edges precision', 'Edges recall', 'Nodes precision', 'Nodes recall'],
+      sections.map(({ id, text }) => [label(id), ...total(text, 'Edges'), ...total(text, 'Nodes')])),
+  ].join('\n\n');
+  const demote = (text) => text.replace(/^## /gm, '### ').trim();
+  return [first.slice(0, at).trim(), summary,
+    ...sections.map(({ id, text }) => `## ${label(id)}\n\n${demote(text)}`)].join('\n\n');
+};
+
 const pages = (t, locale, translations) => {
   const translate = (text) => t.options[text] ?? text;
   const imported = (name, markdown) => {
-    const english = body(markdown);
+    const english = name === 'numbers' ? accuracyOutline(body(markdown)) : body(markdown);
     if (locale !== 'ar') return english;
     const translated = translations[name];
     if (!translated) {
@@ -120,3 +150,7 @@ for (const locale of ['en', 'ar']) {
 
 console.log(`sync-mapit: wrote the generated pages from ${mapit}`);
 for (const problem of problems) console.warn(`sync-mapit: TRANSLATION ${problem}`);
+if (problems.length) {
+  console.error('sync-mapit: the Arabic pages above are missing or older than the English text. The pages were written; update scripts/translations/ar/ and run npm run check:translations.');
+  process.exitCode = 1;
+}

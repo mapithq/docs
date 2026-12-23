@@ -18,7 +18,20 @@ MAPIT_UPDATE_ACCURACY=1 vendor/bin/pest tests/EndToEnd
 Precision is the share of emitted items that are expected; recall is the share of
 expected items that were emitted; `—` means there was nothing to divide by.
 
-## Edges
+## Summary
+
+Precision and recall of the Total rows below, per fixture.
+
+| Fixture | Edges precision | Edges recall | Nodes precision | Nodes recall |
+| --- | --- | --- | --- | --- |
+| Core app — `shop` | 100.0% | 100.0% | 100.0% | 100.0% |
+| Inertia + Vue — `inertia-vue` | 100.0% | 100.0% | 100.0% | 100.0% |
+| Inertia + React — `inertia-react` | 100.0% | 100.0% | 100.0% | 100.0% |
+| Inertia + Svelte — `inertia-svelte` | 100.0% | 100.0% | 100.0% | 100.0% |
+
+## Core app — `shop`
+
+### Edges
 
 | Type | Expected | Emitted | Correct | Wrong | Missed | Inferred | Precision | Recall |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|
@@ -44,7 +57,7 @@ expected items that were emitted; `—` means there was nothing to divide by.
 | `writes` | 1 | 1 | 1 | 0 | 0 | 0 | 100.0% | 100.0% |
 | **Total** | 65 | 65 | 65 | 0 | 0 | 0 | 100.0% | 100.0% |
 
-## Nodes
+### Nodes
 
 | Type | Expected | Emitted | Correct | Wrong | Missed | Inferred | Precision | Recall |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|
@@ -68,11 +81,11 @@ expected items that were emitted; `—` means there was nothing to divide by.
 | `ui_element` | 5 | 5 | 5 | 0 | 0 | 0 | 100.0% | 100.0% |
 | **Total** | 48 | 48 | 48 | 0 | 0 | 0 | 100.0% | 100.0% |
 
-## Wrong edges
+### Wrong edges
 
 None.
 
-# Accuracy on the `inertia-vue` fixture
+## Inertia + Vue — `inertia-vue`
 
 The same scan, for the Vue 3 and Vue 2 client of Inertia, compared with
 EXPECTED.md. Only the Inertia layer is scored here: the
@@ -81,7 +94,7 @@ EXPECTED.md. Only the Inertia layer is scored here: the
 (`meta.scan = php`); on the
 Node parser see ADR 0026.
 
-## Edges
+### Edges
 
 | Type | Expected | Emitted | Correct | Wrong | Missed | Inferred | Precision | Recall |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|
@@ -92,7 +105,7 @@ Node parser see ADR 0026.
 | `submits_to` | 9 | 9 | 9 | 0 | 0 | 0 | 100.0% | 100.0% |
 | **Total** | 53 | 53 | 53 | 0 | 0 | 2 | 100.0% | 100.0% |
 
-## Nodes
+### Nodes
 
 | Type | Expected | Emitted | Correct | Wrong | Missed | Inferred | Precision | Recall |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|
@@ -100,11 +113,11 @@ Node parser see ADR 0026.
 | `ui_element` | 25 | 25 | 25 | 0 | 0 | 0 | 100.0% | 100.0% |
 | **Total** | 37 | 37 | 37 | 0 | 0 | 0 | 100.0% | 100.0% |
 
-## Wrong edges
+### Wrong edges
 
 None.
 
-# Accuracy on the `inertia-react` fixture
+## Inertia + React — `inertia-react`
 
 The same scan, for the React client of Inertia, compared with
 EXPECTED.md. Only the Inertia layer is scored here: the
@@ -113,7 +126,7 @@ EXPECTED.md. Only the Inertia layer is scored here: the
 (`meta.scan = php`); on the
 Node parser see ADR 0026.
 
-## Edges
+### Edges
 
 | Type | Expected | Emitted | Correct | Wrong | Missed | Inferred | Precision | Recall |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|
@@ -124,7 +137,7 @@ Node parser see ADR 0026.
 | `submits_to` | 8 | 8 | 8 | 0 | 0 | 1 | 100.0% | 100.0% |
 | **Total** | 47 | 47 | 47 | 0 | 0 | 4 | 100.0% | 100.0% |
 
-## Nodes
+### Nodes
 
 | Type | Expected | Emitted | Correct | Wrong | Missed | Inferred | Precision | Recall |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|
@@ -132,11 +145,11 @@ Node parser see ADR 0026.
 | `ui_element` | 21 | 21 | 21 | 0 | 0 | 0 | 100.0% | 100.0% |
 | **Total** | 30 | 30 | 30 | 0 | 0 | 0 | 100.0% | 100.0% |
 
-## Wrong edges
+### Wrong edges
 
 None.
 
-# Accuracy on the `inertia-svelte` fixture
+## Inertia + Svelte — `inertia-svelte`
 
 The same scan, for the Svelte 4 and 5 client of Inertia, compared with
 EXPECTED.md. Only the Inertia layer is scored here: the
@@ -145,7 +158,7 @@ EXPECTED.md. Only the Inertia layer is scored here: the
 (`meta.scan = php`); on the
 Node parser see ADR 0026.
 
-## Edges
+### Edges
 
 | Type | Expected | Emitted | Correct | Wrong | Missed | Inferred | Precision | Recall |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|
@@ -156,7 +169,7 @@ Node parser see ADR 0026.
 | `submits_to` | 8 | 8 | 8 | 0 | 0 | 1 | 100.0% | 100.0% |
 | **Total** | 49 | 49 | 49 | 0 | 0 | 4 | 100.0% | 100.0% |
 
-## Nodes
+### Nodes
 
 | Type | Expected | Emitted | Correct | Wrong | Missed | Inferred | Precision | Recall |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|
@@ -164,7 +177,7 @@ Node parser see ADR 0026.
 | `ui_element` | 22 | 22 | 22 | 0 | 0 | 0 | 100.0% | 100.0% |
 | **Total** | 31 | 31 | 31 | 0 | 0 | 0 | 100.0% | 100.0% |
 
-## Wrong edges
+### Wrong edges
 
 None.
 
