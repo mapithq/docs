@@ -191,3 +191,8 @@ dialog[aria-label] {
   direction: ltr;
   unicode-bidi: isolate;
 }
+
+/* Long code in the Example column of the issue tables wraps instead of pushing the Target column out of view. */
+.sl-markdown-content td:nth-child(3) :not(pre) > code {
+  overflow-wrap: anywhere;
+}

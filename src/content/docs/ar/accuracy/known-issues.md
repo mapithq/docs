@@ -6,105 +6,94 @@ editUrl: false
 
 كل بند يعني رابطاً مفقوداً أو أقل دقة.
 
-:::note
-النص الأصلي بالإنجليزية.
-:::
+فجوات ظهرت من تشغيل `mapit:scan` على تطبيقات حقيقية. الأمثلة للتوضيح. لا شيء منها يُسقط الفحص أو يعطي رابطاً خاطئاً؛ كلٌّ منها يعني رابطاً مفقوداً أو أقل دقة مما يمكن. مؤجَّلة إلى P12 (تقوية على تطبيقات حقيقية) أو v0.2 (ميزات جديدة).
 
-<div dir="ltr" lang="en">
+## الـ controllers والـ services
 
-Gaps found by running `mapit:scan` on real apps. The examples are illustrative. None of them crashes the scan or
-produces a wrong edge; each one means a link is missing or less precise than it could
-be. They are deferred to P12 (real-app hardening) or v0.2 (new features).
-
-## Controllers and services
-
-| # | Issue | Example | Target |
+| # | المشكلة | مثال | الهدف |
 |---|---|---|---|
-| C1 | Inline validation is not a node: `$request->validate([...])` and `Validator::make(...)` give no `validated_by` edge and no field list. | `$request->validate([...])` in `store()` | v0.2 |
-| C2 | Calls on the authenticated user are untyped: `auth()->user()->x()`, `$request->user()->update()` give no edge, even when `x` is a model write. | `auth()->user()->update([...])` | P12 |
-| C3 | Relation queries are not followed: `$user->notifications()->delete()`, `->update()` give no `writes` / `reads` (already noted in ADR 0007). | `$user->notifications()->delete()` | P12 |
-| C4 | Service nodes are per class, not per method. A controller that calls one method of a service shows every edge the service has from any followed method, so a route can appear to reach an event that only another method dispatches. The edge meta (`method`) and evidence lines are correct; the viewer needs to filter by method. | `OrderController@store` → `OrderService` | P12 (viewer) |
-| C5 | A route to a method the controller does not declare gives a `controller_action` node with no file and no warning. Useful as a dead-route finding. | A route to `OrderController@export`, which is not declared | P12 |
-| C6 | Package controllers (Fortify, Passkeys, Sanctum) are nodes with no body analysis, and the app's own Fortify actions (`app/Actions/Fortify/*`) are not linked to their routes (they are bound through `Fortify::createUsersUsing(...)`). | `POST /register` → `RegisteredUserController@store` stops there | v0.2 |
-| C8 | String and wildcard events (`Event::listen('order.*', …)`) and `Event::subscribe()` give no `listens` edge. | — | v0.2 |
-| C9 | A scheduled command's `handle()` is not analysed, and a mailable's view is not linked. | — | v0.2 |
+| C1 | التحقق المضمَّن ليس عقدة: `$request->validate([...])` و`Validator::make(...)` لا يعطيان رابط `validated_by` ولا قائمة حقول. | `$request->validate([...])` في `store()` | v0.2 |
+| C2 | الاستدعاءات على المستخدم المصادَق غير مُنمَّطة: `auth()->user()->x()` و`$request->user()->update()` لا تعطي رابطاً، حتى حين تكون `x` كتابة على model. | `auth()->user()->update([...])` | P12 |
+| C3 | استعلامات العلاقات لا تُتَّبع: `$user->notifications()->delete()` و`->update()` لا تعطيان `writes` / `reads` (مذكور سابقاً في ADR 0007). | `$user->notifications()->delete()` | P12 |
+| C4 | عقد الـ service لكل صنف، لا لكل دالة. الـ controller الذي يستدعي دالة واحدة من service يعرض كل رابط لدى الـ service من أي دالة اتُّبعت، فقد تبدو route كأنها تصل إلى event لا تُطلقه إلا دالة أخرى. بيانات الرابط (`method`) وأسطر الدليل صحيحة؛ والعارض يحتاج إلى التصفية حسب الدالة. | `OrderController@store` → `OrderService` | P12 (العارض) |
+| C5 | الـ route إلى دالة لا يعلنها الـ controller تعطي عقدة `controller_action` بلا ملف ولا تحذير. تصلح كنتيجة "route ميتة". | route إلى `OrderController@export` الذي لا يعلنه الـ controller | P12 |
+| C6 | controllers الحزم (Fortify وPasskeys وSanctum) عقد بلا تحليل لمتنها، وأفعال Fortify الخاصة بالتطبيق (`app/Actions/Fortify/*`) غير مربوطة بالـ routes الخاصة بها (تُربط عبر `Fortify::createUsersUsing(...)`). | `POST /register` → `RegisteredUserController@store` وتتوقف هنا | v0.2 |
+| C8 | أحداث النصوص وwildcard (`Event::listen('order.*', …)`) و`Event::subscribe()` لا تعطي رابط `listens`. | — | v0.2 |
+| C9 | دالة `handle()` في أمر مجدول لا تُحلَّل، وview الخاص بـ mailable غير مربوط. | — | v0.2 |
 
 ## Filament
 
-| # | Issue | Example | Target |
+| # | المشكلة | مثال | الهدف |
 |---|---|---|---|
-| F1 | Tenancy, clusters, nested resources and relation managers are not read. | `->tenant(Team::class)` | v0.2 |
-| F2 | Actions a page declares as `xAction()` methods (`InteractsWithActions`) are not found; only header, record, bulk and toolbar actions are. | `public function approveAction(): Action` | v0.2 |
-| F3 | The built-in create, edit and delete modals (Manage pages, `DeleteAction`) have no `writes` edge, only their permission. | `DeleteAction::make()` | v0.2 |
-| F4 | Panel auth pages, widgets and an action's `->url()` are not linked. | `->url(fn ($record) => ...)` | v0.2 |
-| F5 | In an overridden save handler `$record` is typed `Model`, so a write through it has no edge. | `$record->update($data)` | v0.2 |
+| F1 | الـ tenancy والـ clusters والموارد المتداخلة ومديرو العلاقات لا تُقرأ. | `->tenant(Team::class)` | v0.2 |
+| F2 | الإجراءات التي تعلنها الصفحة كدوال `xAction()` (`InteractsWithActions`) لا تُوجد؛ لا يوجد إلا إجراءات الرأس والسجل والجملة وشريط الأدوات. | `public function approveAction(): Action` | v0.2 |
+| F3 | نوافذ الإنشاء والتعديل والحذف المضمَّنة (صفحات Manage و`DeleteAction`) ليس لها رابط `writes`، بل صلاحيتها فقط. | `DeleteAction::make()` | v0.2 |
+| F4 | صفحات تسجيل الدخول في اللوحة والـ widgets و`->url()` الخاص بالإجراء غير مربوطة. | `->url(fn ($record) => ...)` | v0.2 |
+| F5 | في معالج حفظ مُعاد تعريفه يُكتب `$record` بنوع `Model`، فلا يكون للكتابة عبره رابط. | `$record->update($data)` | v0.2 |
 
 ## Inertia
 
-The server side is read (ADR 0025), and so is Vue (ADR 0026); React and Svelte too (ADR 0026). Size is the work to fix it:
-S under a day, M a few days, L a week or more.
+يُقرأ جانب الخادم (ADR 0025)، وكذلك Vue (ADR 0026)؛ وReact وSvelte أيضاً (ADR 0026). الحجم هو جهد الإصلاح: S أقل من يوم، M بضعة أيام، L أسبوع أو أكثر.
 
-| # | Issue | Example | Target | Size |
+| # | المشكلة | مثال | الهدف | الحجم |
 |---|---|---|---|---|
-| I2 | A route name built at run time (`route(name)`, `route(`${x}.show`)`), an action called through a variable, and a Wayfinder import from a barrel file stay dynamic: the element has no edge. | `route(name)` | v0.2 | M |
-| I3 | A page name that is not a literal gives no page. | `Inertia::render($component)`, `Route::inertia('/x', config('app.page'))` | — | S |
-| I4 | `Inertia::share()` in a service provider is not read, and neither is a `share()` that returns a variable or calls a helper. | `Inertia::share('flash', ...)` | v0.2 | S |
-| I5 | `Inertia::location()` with a URL string, and `redirect()->away()`, are not followed. | `Inertia::location('/orders')` | v0.2 | S |
-| I6 | `Inertia::render()` reached through a typed `ResponseFactory` or `app(ResponseFactory::class)` is not read. | `$factory->render('Home')` | v0.2 | S |
-| I7 | An alias built by a function, a variable or a `tsconfig` `extends` is not read, and a page resolver that is a hand-written map is not understood (the `Pages` convention is tried instead). | `resolve: (name) => pages[name]` | v0.2 | M |
-| I8 | A page file that no route or controller renders is not listed. | `resources/js/Pages/Old.vue` | v0.2 | S |
-| I9 | `files_scanned` does not count `resources/js`. | — | v0.2 | S |
-| I10 | A page rendered by a closure a package calls has no routed action, so no `renders` edge (see also C6). | `Fortify::loginView(fn () => Inertia::render('Login'))` | v0.2 | M |
+| I2 | اسم route يُبنى وقت التشغيل (`route(name)`، `route(`${x}.show`)`)، وإجراء يُستدعى عبر متغيّر، واستيراد Wayfinder من ملف barrel تبقى ديناميكية: لا رابط للعنصر. | `route(name)` | v0.2 | M |
+| I3 | اسم صفحة ليس قيمة حرفية لا يعطي صفحة. | `Inertia::render($component)`, `Route::inertia('/x', config('app.page'))` | — | S |
+| I4 | `Inertia::share()` في service provider لا تُقرأ، ولا `share()` التي تعيد متغيّراً أو تستدعي دالة مساعدة. | `Inertia::share('flash', ...)` | v0.2 | S |
+| I5 | `Inertia::location()` مع نص URL و`redirect()->away()` لا تُتَّبعان. | `Inertia::location('/orders')` | v0.2 | S |
+| I6 | `Inertia::render()` الوصول إليها عبر `ResponseFactory` مُنمَّط أو `app(ResponseFactory::class)` لا تُقرأ. | `$factory->render('Home')` | v0.2 | S |
+| I7 | الـ alias الذي تبنيه دالة أو متغيّر أو `extends` في `tsconfig` لا يُقرأ، ومُحلِّل الصفحات المكتوب كخريطة يدوية لا يُفهم (تُجرَّب بدلاً منه اصطلاح `Pages`). | `resolve: (name) => pages[name]` | v0.2 | M |
+| I8 | ملف صفحة لا تعرضه أي route أو controller لا يُدرج. | `resources/js/Pages/Old.vue` | v0.2 | S |
+| I9 | `files_scanned` لا يعدّ `resources/js`. | — | v0.2 | S |
+| I10 | الصفحة التي يعرضها closure تستدعيه حزمة ليس لها إجراء موجَّه، فلا رابط `renders` (انظر أيضاً C6). | `Fortify::loginView(fn () => Inertia::render('Login'))` | v0.2 | M |
 
-## Migrations and models
+## الـ migrations والـ models
 
-| # | Issue | Example | Target |
+| # | المشكلة | مثال | الهدف |
 |---|---|---|---|
-| M1 | Table names built from variables or config are skipped (no node, no warning). | `Schema::create($tableNames['roles'], …)` | P12 (warn), v0.2 (Spatie config) |
-| M2 | `morphs()` / `nullableMorphs()` give columns but no `references` edge (the target depends on the row). | `likes.likeable` | v0.2 (`inferred` edges from `morphMany` / `morphTo` on models) |
+| M1 | أسماء الجداول المبنية من متغيّرات أو config تُتخطى (لا عقدة ولا تحذير). | `Schema::create($tableNames['roles'], …)` | P12 (تحذير)، v0.2 (config الخاص بـ Spatie) |
+| M2 | `morphs()` / `nullableMorphs()` تعطي أعمدة لكن لا رابط `references` (الهدف يتوقف على الصف). | `likes.likeable` | v0.2 (روابط `inferred` من `morphMany` / `morphTo` في الـ models) |
 
-## UI layer
+## طبقة الواجهة
 
-| # | Issue | Example | Target |
+| # | المشكلة | مثال | الهدف |
 |---|---|---|---|
-| U2 | Livewire is not linked: `wire:click` / `wire:submit` are elements with no edge to the component method, and `<livewire:…>` / `@livewire` do not include the component view. | `wire:click="save"` | Livewire adapter |
-| U5 | A query-only link (`?sort=top`) points at the current page but gets no edge. | `<a href="?sort=top">` | P12 |
-| U6 | A form with no `action` that JavaScript submits has no edge. | `<form method="POST">` sent by JavaScript | v0.2 |
-| U3 | A literal path with a filled-in parameter does not match its route: `/posts/1` stays an unresolved placeholder instead of linking to `/posts/{post}`. | `<a href="/posts/1">` | P12 |
-| U4 | Components registered with `Blade::component()`, or living outside `App\View\Components`, are not followed. | — | P12 |
+| U2 | Livewire غير مربوط: `wire:click` / `wire:submit` عناصر بلا رابط إلى دالة المكوّن، و`<livewire:…>` / `@livewire` لا تضمّان view المكوّن. | `wire:click="save"` | محوّل Livewire |
+| U5 | رابط استعلام فقط (`?sort=top`) يشير إلى الصفحة الحالية لكن بلا رابط. | `<a href="?sort=top">` | P12 |
+| U6 | نموذج بلا `action` يرسله JavaScript لا رابط له. | `<form method="POST">` يرسله JavaScript | v0.2 |
+| U3 | مسار حرفي فيه معامل مملوء لا يطابق الـ route الخاصة به: يبقى `/posts/1` إشارة غير محلولة بدل أن يرتبط بـ `/posts/{post}`. | `<a href="/posts/1">` | P12 |
+| U4 | المكوّنات المسجَّلة بـ `Blade::component()` أو الموجودة خارج `App\View\Components` لا تُتَّبع. | — | P12 |
 
-## Permissions
+## الصلاحيات
 
-| # | Issue | Example | Target |
+| # | المشكلة | مثال | الهدف |
 |---|---|---|---|
-| P1 | `Gate::define` abilities, `#[UsePolicy]` and `guessPolicyNamesUsing()` are not read. | `Gate::define('admin', …)` | v0.2 |
-| P2 | `$user->hasRole()` and other checks written in PHP or `@if` give no rule, so "View as" does not dim what they hide. | `@if(auth()->user()->hasRole('admin'))` | v0.2 |
-| P3 | Middleware aliases registered by a package provider have no class; `role` is then only `inferred`. | — | v0.2 |
-| P4 | Roles set with `RoleMiddleware::using()`, in controller `middleware()` methods in static scans, or removed with `withoutMiddleware()` from inside a group are not followed. | — | P12 |
+| P1 | صلاحيات `Gate::define` و`#[UsePolicy]` و`guessPolicyNamesUsing()` لا تُقرأ. | `Gate::define('admin', …)` | v0.2 |
+| P2 | `$user->hasRole()` وغيرها من الفحوص المكتوبة في PHP أو `@if` لا تعطي قاعدة، فلا يعتّم "View as" ما تخفيه. | `@if(auth()->user()->hasRole('admin'))` | v0.2 |
+| P3 | أسماء middleware المستعارة التي يسجّلها provider حزمة لا صنف لها؛ فيكون `role` عندئذ `inferred` فقط. | — | v0.2 |
+| P4 | الأدوار المضبوطة بـ `RoleMiddleware::using()`، أو في دوال `middleware()` للـ controller في الفحص الثابت، أو المزالة بـ `withoutMiddleware()` من داخل مجموعة لا تُتَّبع. | — | P12 |
 
-## Viewer and output
+## العارض والمخرجات
 
-| # | Issue | Example | Target |
+| # | المشكلة | مثال | الهدف |
 |---|---|---|---|
-| V1 | `index.html` contains the app's absolute path, for the "open in editor" links (ADR 0013). A future "shareable report" mode must strip it, and review source snippets and other app details, before a file is meant to leave the machine. | any `index.html` | v0.2 (shareable report) |
-| I11 | A Vue element whose props are spread, whose tag is dynamic or whose handler is passed through `v-bind` is skipped. | `<component :is="Link">`, `<Link v-bind="props">` | v0.2 | M |
-| I12 | `form.submit(method, url)`, a `useForm` form held in a store, and `this.$inertia.form()` are not followed; neither is a handler imported from another module. | `import { save } from './save'` | v0.2 | M |
-| I13 | A plain `<a href>` and `router.on()` listeners are not read; `<Link>` inside a loop over a literal array is one element, not one per item. | `<a href="/orders">` | v0.2 | S |
-| I14 | `authorized_by` is only read for a `share()` key set to `can('ability', Model::class)` and used as `$page.props.<path>` in `v-if`. A `can` object built in a helper, or a check on `$page.props.user.role`, is only `meta.visible_if`. | `v-if="$page.props.auth.is_admin"` | v0.2 | M |
-| I15 | The Node parser path of ADR 0026 is not built; a page read only by the PHP scanner says `meta.scan = php`. | — | if JSX or Svelte need it | L |
-| I16 | React: JSX is found by its tags, not parsed. A `<` in a string or comment of the script can look like a tag, and a condition is only read when it is the `{cond && (` or `{cond ? (` right before the element; an `if` that returns early, or `cond && <Link/>` without braces, is not. | `if (!user) return null` | v0.2 | M |
-| I17 | React: a verb renamed out of `useForm` (`const { post: save }`), a form passed in as a prop, and handlers made with `useCallback` are not followed. | `const { post: save } = useForm()` | v0.2 | S |
-| I18 | The React reader has only been measured on its fixture and unit tests: no real React app was available to count against a parser. | — | when one is | S |
-| I19 | Svelte: `{#if}` conditions are read, but `{#each}` bodies are one element per tag, `{:else if}` does not negate the branches before it, and a `{#snippet}` or `{@render}` child is not followed. | `{#snippet row()}<Link href="/x"/>{/snippet}` | v0.2 | M |
-| I20 | Svelte: `use:inertia` options held in a variable, a `<Link {...props}>` spread, and `form` stores passed to a child component are not followed. | `use:inertia={options}` | v0.2 | S |
-| I21 | The Svelte reader has only been measured on its fixture and unit tests, as React was (I18). | — | when an app is at hand | S |
-| I22 | A Wayfinder action whose method the code does not state (`router.visit(store())`, `<Form {...store.form()}>`) takes the verb of the context, marked `meta.method_guessed`; the route's own method wins only when the resolver finds one. | `router.visit(store())` | v0.2 | S |
-| I23 | Components outside `resources/js` (a package, a `Modules/` folder) and dynamic tags (`<component :is>`, `React.createElement(x)`) are not followed; neither is a layout set once in `createInertiaApp`. | `<component :is="view">` | v0.2 | M |
-| I24 | A script route name is matched by the end of the name (`name-suffix`, inferred) when nothing matches it whole; it is skipped when two routes end with it. | `route('orders.index')` with `web.orders.index` | v0.2 | S |
-| I25 | A script route name is looked up in an alias map found in `app/` (a literal array of short names to route names, `resolved_by = alias`, inferred); a map built at run time or kept in config is not read. | `'home' => 'welcome'` in `WebRoutes` | v0.2 | S |
-| I26 | Labels are translated from language files only: text kept in a database or fetched at run time, plural forms (`a|b`) and `:placeholders` are shown as written, and a locale is chosen once per scan (the app default, then `en`). | `{{ __('Welcome back, :name') }}` | v0.2 | S |
-
-</div>
+| V1 | `index.html` يحتوي المسار المطلق للتطبيق، لروابط "افتح في المحرر" (ADR 0013). على وضع "التقرير القابل للمشاركة" مستقبلاً أن يزيله، ويزيل مقتطفات الكود المراجَعة وتفاصيل التطبيق الأخرى، قبل أن يُراد للملف أن يغادر الجهاز. | أي `index.html` | v0.2 (التقرير القابل للمشاركة) |
+| I11 | عنصر Vue تُنشَر خصائصه (spread)، أو وسمه ديناميكي، أو معالجه يُمرَّر عبر `v-bind`، يُتخطى. | `<component :is="Link">`, `<Link v-bind="props">` | v0.2 | M |
+| I12 | `form.submit(method, url)` ونموذج `useForm` محفوظ في store و`this.$inertia.form()` لا تُتَّبع؛ ولا معالج مستورد من وحدة أخرى. | `import { save } from './save'` | v0.2 | M |
+| I13 | `<a href>` العادي ومستمعو `router.on()` لا يُقرؤون؛ و`<Link>` داخل حلقة على مصفوفة حرفية عنصر واحد لا عنصر لكل بند. | `<a href="/orders">` | v0.2 | S |
+| I14 | `authorized_by` لا يُقرأ إلا لمفتاح `share()` مضبوط على `can('ability', Model::class)` ومستعمَل كـ `$page.props.<path>` في `v-if`. كائن `can` مبني في دالة مساعدة، أو فحص على `$page.props.user.role`، هو `meta.visible_if` فقط. | `v-if="$page.props.auth.is_admin"` | v0.2 | M |
+| I15 | مسار المحلّل على Node في ADR 0026 لم يُبنَ؛ والصفحة التي لا يقرؤها إلا ماسح PHP تقول `meta.scan = php`. | — | إن احتاجه JSX أو Svelte | L |
+| I16 | React: يُعثر على JSX بوسومه، لا بتحليله. قد يبدو `<` في نص أو تعليق داخل السكربت كوسم، ولا يُقرأ الشرط إلا إن كان `{cond && (` أو `{cond ? (` قبل العنصر مباشرة؛ أما `if` يعيد مبكراً أو `cond && <Link/>` بلا أقواس فلا. | `if (!user) return null` | v0.2 | M |
+| I17 | React: فعل أُعيدت تسميته من `useForm` (`const { post: save }`)، ونموذج يُمرَّر كخاصية، ومعالجات مصنوعة بـ `useCallback` لا تُتَّبع. | `const { post: save } = useForm()` | v0.2 | S |
+| I18 | قارئ React لم يُقَس إلا على fixture واختبارات الوحدة: لم يتوفر تطبيق React حقيقي للعدّ مقابل محلّل. | — | حين يتوفر تطبيق | S |
+| I19 | Svelte: شروط `{#if}` تُقرأ، لكن أجسام `{#each}` عنصر لكل وسم، و`{:else if}` لا ينفي الفروع التي قبله، وابن `{#snippet}` أو `{@render}` لا يُتَّبع. | `{#snippet row()}<Link href="/x"/>{/snippet}` | v0.2 | M |
+| I20 | Svelte: خيارات `use:inertia` المحفوظة في متغيّر، ونشر `<Link {...props}>`، ومخازن `form` المُمرَّرة إلى مكوّن ابن لا تُتَّبع. | `use:inertia={options}` | v0.2 | S |
+| I21 | قارئ Svelte لم يُقَس إلا على fixture واختبارات الوحدة، كما حدث مع React (I18). | — | حين يتوفر تطبيق | S |
+| I22 | إجراء Wayfinder لا يذكر الكود طريقته (`router.visit(store())`، `<Form {...store.form()}>`) يأخذ فعل السياق، ويُعلَّم بـ `meta.method_guessed`؛ وطريقة الـ route نفسها تغلب فقط حين يجدها المحلِّل. | `router.visit(store())` | v0.2 | S |
+| I23 | المكوّنات خارج `resources/js` (حزمة، مجلد `Modules/`) والوسوم الديناميكية (`<component :is>`، `React.createElement(x)`) لا تُتَّبع؛ ولا layout يُضبط مرة في `createInertiaApp`. | `<component :is="view">` | v0.2 | M |
+| I24 | اسم route في script يُطابَق بنهاية الاسم (`name-suffix`، استنتاج) حين لا يطابقه شيء كاملاً؛ ويُتخطى إن انتهى به اسما route. | `route('orders.index')` مع `web.orders.index` | v0.2 | S |
+| I25 | اسم route في script يُبحث عنه في خريطة alias موجودة في `app/` (مصفوفة حرفية من أسماء قصيرة إلى أسماء routes، `resolved_by = alias`، استنتاج)؛ والخريطة المبنية وقت التشغيل أو المحفوظة في config لا تُقرأ. | `'home' => 'welcome'` في `WebRoutes` | v0.2 | S |
+| I26 | التسميات تُترجم من ملفات اللغة فقط: النص المحفوظ في قاعدة بيانات أو المجلوب وقت التشغيل، وصيغ الجمع (`a|b`) و`:placeholders`، تُعرض كما كُتبت، واللغة تُختار مرة لكل فحص (الافتراضية في التطبيق، ثم `en`). | `{{ __('Welcome back, :name') }}` | v0.2 | S |
 
 ---
 
