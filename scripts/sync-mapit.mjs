@@ -51,7 +51,7 @@ const problems = [];
 // repeats the Total rows of the generated tables.
 const fixtureLabels = {
   shop: 'Core app', 'inertia-vue': 'Inertia + Vue', 'inertia-react': 'Inertia + React', 'inertia-svelte': 'Inertia + Svelte',
-  'multi-domain': 'Several domains', 'ui-legacy': 'Legacy Blade and Livewire',
+  'inertia-links': 'Inertia links', 'multi-domain': 'Several domains', 'ui-legacy': 'Legacy Blade and Livewire',
 };
 const accuracyOutline = (markdown) => {
   const total = (section, heading) => {

@@ -28,6 +28,9 @@ Precision and recall of the Total rows below, per fixture.
 | Inertia + Vue — `inertia-vue` | 100.0% | 100.0% | 100.0% | 100.0% |
 | Inertia + React — `inertia-react` | 100.0% | 100.0% | 100.0% | 100.0% |
 | Inertia + Svelte — `inertia-svelte` | 100.0% | 100.0% | 100.0% | 100.0% |
+| Inertia links — `inertia-links` | 100.0% | 100.0% | — | — |
+| Several domains — `multi-domain` | 100.0% | 100.0% | 100.0% | 100.0% |
+| Legacy Blade and Livewire — `ui-legacy` | 100.0% | 100.0% | 100.0% | 100.0% |
 
 ## Core app — `shop`
 
@@ -176,6 +179,91 @@ Node parser see ADR 0026.
 | `page` | 9 | 9 | 9 | 0 | 0 | 0 | 100.0% | 100.0% |
 | `ui_element` | 22 | 22 | 22 | 0 | 0 | 0 | 100.0% | 100.0% |
 | **Total** | 31 | 31 | 31 | 0 | 0 | 0 | 100.0% | 100.0% |
+
+### Wrong edges
+
+None.
+
+## Inertia links — `inertia-links`
+
+The links of Vue, React and Svelte pages that name a file, are relative or are plain anchors, compared with
+EXPECTED.md. Only the edges from elements to routes
+are scored.
+
+### Edges
+
+| Type | Expected | Emitted | Correct | Wrong | Missed | Inferred | Precision | Recall |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| `navigates_to` | 22 | 22 | 22 | 0 | 0 | 14 | 100.0% | 100.0% |
+| `submits_to` | 2 | 2 | 2 | 0 | 0 | 1 | 100.0% | 100.0% |
+| **Total** | 24 | 24 | 24 | 0 | 0 | 15 | 100.0% | 100.0% |
+
+### Nodes
+
+| Type | Expected | Emitted | Correct | Wrong | Missed | Inferred | Precision | Recall |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| **Total** | 0 | 0 | 0 | 0 | 0 | 0 | — | — |
+
+### Wrong edges
+
+None.
+
+## Several domains — `multi-domain`
+
+The same scan, for an app with routes on several domains and under a URL prefix, compared with
+EXPECTED.md (see
+ADR 0034). Only the route and link layer is scored: the
+`route`, `page` and `ui_element` nodes and the edges `renders`, `includes`, `contains` and `navigates_to`.
+A link is scored by the route it reaches, so a link to the wrong domain is a wrong edge.
+
+### Edges
+
+| Type | Expected | Emitted | Correct | Wrong | Missed | Inferred | Precision | Recall |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| `contains` | 12 | 12 | 12 | 0 | 0 | 0 | 100.0% | 100.0% |
+| `includes` | 2 | 2 | 2 | 0 | 0 | 0 | 100.0% | 100.0% |
+| `navigates_to` | 16 | 16 | 16 | 0 | 0 | 13 | 100.0% | 100.0% |
+| `renders` | 16 | 16 | 16 | 0 | 0 | 0 | 100.0% | 100.0% |
+| **Total** | 46 | 46 | 46 | 0 | 0 | 13 | 100.0% | 100.0% |
+
+### Nodes
+
+| Type | Expected | Emitted | Correct | Wrong | Missed | Inferred | Precision | Recall |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| `page` | 18 | 18 | 18 | 0 | 0 | 0 | 100.0% | 100.0% |
+| `route` | 18 | 18 | 18 | 0 | 0 | 2 | 100.0% | 100.0% |
+| `ui_element` | 12 | 12 | 12 | 0 | 0 | 0 | 100.0% | 100.0% |
+| **Total** | 48 | 48 | 48 | 0 | 0 | 2 | 100.0% | 100.0% |
+
+### Wrong edges
+
+None.
+
+## Legacy Blade and Livewire — `ui-legacy`
+
+The same scan, for an app with legacy `@component` views, embedded Livewire components, script buttons and
+translated button labels, compared with
+EXPECTED.md (see
+ADR 0039). Only the UI layer is scored: the `page` and
+`ui_element` nodes and the edges `includes`, `triggers` and `navigates_to`. The `submits_to` edges, labels, the `directive`
+and `via` of each `includes` edge, the confidence of each edge and the unresolved entries are checked in `tests/EndToEnd/UiLegacyAccuracyTest.php`.
+
+### Edges
+
+| Type | Expected | Emitted | Correct | Wrong | Missed | Inferred | Precision | Recall |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| `includes` | 11 | 11 | 11 | 0 | 0 | 2 | 100.0% | 100.0% |
+| `navigates_to` | 4 | 4 | 4 | 0 | 0 | 0 | 100.0% | 100.0% |
+| `triggers` | 4 | 4 | 4 | 0 | 0 | 0 | 100.0% | 100.0% |
+| **Total** | 19 | 19 | 19 | 0 | 0 | 2 | 100.0% | 100.0% |
+
+### Nodes
+
+| Type | Expected | Emitted | Correct | Wrong | Missed | Inferred | Precision | Recall |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| `page` | 13 | 13 | 13 | 0 | 0 | 0 | 100.0% | 100.0% |
+| `ui_element` | 38 | 38 | 38 | 0 | 0 | 0 | 100.0% | 100.0% |
+| **Total** | 51 | 51 | 51 | 0 | 0 | 0 | 100.0% | 100.0% |
 
 ### Wrong edges
 
