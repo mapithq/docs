@@ -3,7 +3,7 @@ title: "Roadmap"
 description: "What is planned. No dates."
 ---
 
-The work planned for the release after v0.1.5 is on [Planned for the next release](/releases/next/).
+The work planned for the release after v0.1.5 (not released yet) is on [Planned for the next release](/releases/next/).
 
 **Hardening:** authenticated-user calls, relation queries, parameterised literal paths,
 warnings for missing methods and unreadable table names.
